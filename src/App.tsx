@@ -1,7 +1,9 @@
 import { useEffect, useState } from "react";
 
-const whatsapp =
+const pauloWhatsapp =
   "https://wa.me/5511970922240?text=Ol%C3%A1%2C%20gostaria%20de%20solicitar%20um%20or%C3%A7amento.";
+const richardWhatsapp =
+  "https://wa.me/5511973061109?text=Ol%C3%A1%2C%20gostaria%20de%20solicitar%20um%20or%C3%A7amento.";
 
 type IconName = "arrow" | "close" | "expand" | "instagram" | "location" | "menu" | "phone" | "whatsapp";
 
@@ -62,18 +64,18 @@ export default function App() {
   return (
     <div className="site-shell">
       <header className="header">
-        <a href="#inicio" className="brand" aria-label="Paulo Soldas — início"><img src="/images/logo-paulo-soldas-cropped.png" alt="Paulo Soldas" /></a>
+        <a href="#inicio" className="brand" aria-label="Paulo Soldas — início"><img src="/images/brand/logo-horizontal-original.png" alt="Paulo Soldas — Qualidade e precisão em solda" /></a>
         <nav className="desktop-nav" aria-label="Navegação principal">
           <a href="#sobre">Sobre</a><a href="#servicos">Serviços</a><a href="#trabalhos">Trabalhos</a><a href="#diferenciais">Diferenciais</a><a href="#contato">Contato</a>
         </nav>
-        <a href={whatsapp} target="_blank" rel="noreferrer" className="header-cta">Solicitar orçamento <Icon name="arrow" size={18} /></a>
+        <a href={pauloWhatsapp} target="_blank" rel="noreferrer" className="header-cta">Solicitar orçamento <Icon name="arrow" size={18} /></a>
         <button className="menu-button" aria-label="Abrir menu" onClick={() => setMenuOpen(true)}><Icon name="menu" size={26} /></button>
       </header>
 
       <div className={`mobile-menu ${menuOpen ? "open" : ""}`}>
-        <div className="mobile-menu-head"><img src="/images/logo-paulo-soldas-cropped.png" alt="Paulo Soldas" /><button aria-label="Fechar menu" onClick={() => setMenuOpen(false)}><Icon name="close" size={28} /></button></div>
+        <div className="mobile-menu-head"><img src="/images/brand/logo-horizontal-original.png" alt="Paulo Soldas" /><button aria-label="Fechar menu" onClick={() => setMenuOpen(false)}><Icon name="close" size={28} /></button></div>
         <nav>{[["Sobre", "#sobre"], ["Serviços", "#servicos"], ["Trabalhos", "#trabalhos"], ["Diferenciais", "#diferenciais"], ["Contato", "#contato"]].map(([label, href], i) => <a href={href} onClick={() => setMenuOpen(false)} key={href}><span>0{i + 1}</span>{label}</a>)}</nav>
-        <a className="button button-primary" href={whatsapp}>Falar pelo WhatsApp</a>
+        <a className="button button-primary" href={pauloWhatsapp}>Falar pelo WhatsApp</a>
       </div>
 
       <main>
@@ -107,7 +109,7 @@ export default function App() {
         <section className="about" id="sobre">
           <div className="about-visual reveal">
             <img src="/images/reference/metal-industrial.jpeg" alt="Detalhe de estrutura metálica industrial" />
-            <div className="about-stamp"><strong>PS</strong><span>Qualidade em cada solda</span></div>
+            <div className="about-stamp"><img src="/images/brand/logo-stacked-original.png" alt="Paulo Soldas — Tradição e resistência" /></div>
           </div>
           <div className="about-content reveal">
             <span className="section-kicker">Nossa essência</span>
@@ -158,32 +160,34 @@ export default function App() {
             <div className="eyebrow light"><span />Contato e localização</div><h2>Vamos construir uma<br /><em>solução juntos?</em></h2>
             <p className="contact-intro">Fale conosco pelo WhatsApp ou visite nossa oficina. Estamos prontos para entender sua necessidade.</p>
             <div className="contact-details">
-              <a href={whatsapp} target="_blank" rel="noreferrer"><i><Icon name="whatsapp" /></i><span><small>WhatsApp</small><strong>(11) 97092-2240</strong></span></a>
+              <a href={pauloWhatsapp} target="_blank" rel="noreferrer"><i><Icon name="whatsapp" /></i><span><small>WhatsApp — Paulo</small><strong>(11) 97092-2240</strong></span></a>
+              <a href={richardWhatsapp} target="_blank" rel="noreferrer"><i><Icon name="whatsapp" /></i><span><small>WhatsApp — Richard</small><strong>(11) 97306-1109</strong></span></a>
               <div><i><Icon name="location" /></i><span><small>Oficina</small><strong>R. Luís Nunes, 417 — Jardim da Serra<br />Cabreúva — SP, 13315-000</strong></span></div>
               <div><i><Icon name="phone" /></i><span><small>Horário de funcionamento</small><strong>07:00 — 17:00</strong><em>Fechado nos principais feriados.</em></span></div>
             </div>
             <div className="contact-actions">
-              <a className="button button-primary" href={whatsapp} target="_blank" rel="noreferrer">Conversar pelo WhatsApp <Icon name="arrow" /></a>
+              <a className="button button-primary" href={pauloWhatsapp} target="_blank" rel="noreferrer">Falar com Paulo <Icon name="arrow" /></a>
+              <a className="button button-outline" href={richardWhatsapp} target="_blank" rel="noreferrer">Falar com Richard <Icon name="arrow" /></a>
               <a className="button button-ghost" href="https://www.google.com/maps/dir/?api=1&destination=R.%20Lu%C3%ADs%20Nunes%2C%20417%20-%20Jardim%20da%20Serra%2C%20Cabre%C3%BAva%20-%20SP%2C%2013315-000" target="_blank" rel="noreferrer">Traçar rota</a>
             </div>
           </div>
           <div className="map-wrap reveal">
             <iframe title="Localização da Paulo Soldas" src="https://www.google.com/maps?q=R.%20Lu%C3%ADs%20Nunes%2C%20417%20-%20Jardim%20da%20Serra%2C%20Cabre%C3%BAva%20-%20SP%2C%2013315-000&output=embed" loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
-            <div className="map-card"><img src="/images/logo-paulo-soldas-cropped.png" alt="" /><span>Oficina Paulo Soldas</span><strong>Cabreúva — SP</strong></div>
+            <div className="map-card"><img src="/images/brand/logo-horizontal-original.png" alt="" /><span>Oficina Paulo Soldas</span><strong>Cabreúva — SP</strong></div>
           </div>
         </section>
       </main>
 
       <footer>
         <div className="footer-main">
-          <div className="footer-brand"><img src="/images/logo-paulo-soldas-cropped.png" alt="Paulo Soldas" /><p>Unindo força, confiança e qualidade<br />em cada solda.</p></div>
+          <div className="footer-brand"><img src="/images/brand/logo-horizontal-original.png" alt="Paulo Soldas — Qualidade e precisão em solda" /><p>Unindo força, confiança e qualidade<br />em cada solda.</p></div>
           <div className="footer-nav"><span>Navegação</span><a href="#sobre">Sobre nós</a><a href="#servicos">Serviços</a><a href="#trabalhos">Nosso trabalho</a><a href="#contato">Contato</a></div>
           <div className="footer-social"><span>Acompanhe</span><a href="https://www.instagram.com/paulo_soldas" target="_blank" rel="noreferrer"><Icon name="instagram" /> Instagram</a><a href="https://www.facebook.com/PPsoldas" target="_blank" rel="noreferrer"><b className="facebook">f</b> Facebook</a></div>
         </div>
         <div className="footer-bottom"><span>© 2026 Paulo Soldas. Todos os direitos reservados.</span><a href="#inicio">Voltar ao topo ↑</a></div>
       </footer>
 
-      <a className="whatsapp-float" href={whatsapp} target="_blank" rel="noreferrer" aria-label="Conversar no WhatsApp"><Icon name="whatsapp" size={27} /><span>Fale conosco</span></a>
+      <a className="whatsapp-float" href={pauloWhatsapp} target="_blank" rel="noreferrer" aria-label="Conversar com Paulo pelo WhatsApp"><Icon name="whatsapp" size={27} /><span>Fale com Paulo</span></a>
 
       {activeImage && <div className="lightbox" role="dialog" aria-modal="true">
         <button className="lightbox-close" onClick={() => setActiveImage(null)} aria-label="Fechar imagem"><Icon name="close" size={28} /></button>
