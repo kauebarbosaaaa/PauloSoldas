@@ -176,7 +176,6 @@ export default function App() {
         </section>
 
         <section className="services" id="servicos">
-          <img className="service-element" src="/images/elements/welder-yellow-transparent.png" alt="" />
           <div className="section-head reveal">
             <div><div className="eyebrow light"><span />Especialidades</div><h2>Domínio técnico.<br /><em>Soluções completas.</em></h2></div>
             <p>Cada demanda é analisada de forma criteriosa para definir o processo, os materiais e a execução mais adequados.</p>

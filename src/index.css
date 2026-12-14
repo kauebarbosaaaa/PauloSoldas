@@ -103,8 +103,7 @@ h2 em,.hero h1 em { color:#9488ff; font-weight:400; }
 .pillar>span { color:#aaa8a2; font-family:"DM Serif Display",serif; font-size:12px; }
 .pillar h3 { font-size:12px; font-weight:700; margin-bottom:7px; text-transform:uppercase; }
 .pillar p { color:#77767b; font-size:10px; line-height:1.5; }
-.services { background:#111216; color:white; overflow:hidden; padding:130px 5vw 100px; position:relative; }
-.service-element { opacity:.08; pointer-events:none; position:absolute; right:-80px; top:-100px; transform:rotate(8deg); width:430px; }
+.services { background:#111216; color:white; padding:130px 5vw 100px; }
 .section-head { align-items:end; display:grid; gap:80px; grid-template-columns:1fr .55fr; margin:0 auto 70px; max-width:1340px; }
 .section-head h2,.work-heading h2,.difference-main h2,.contact h2 { font-size:clamp(50px,5.3vw,82px); line-height:.98; margin-top:24px; }
 .section-head>p { color:#8e8e96; max-width:440px; }
@@ -212,7 +211,6 @@ footer { background:#f7f6f2; color:var(--ink); padding:80px 5vw 25px; }
   .identity-intro h2 { font-size:49px; } .identity-chapter { gap:35px; } .chapter-image,.chapter-image-tall,.chapter-image-wide { height:390px; }
   .chapter-copy h3,.values-heading h3 { font-size:40px; } .values-grid { grid-template-columns:1fr; } .values-grid>div:nth-child(odd) { border-right:0; margin-right:0; }
   .identity-cta { display:block; padding:30px 25px 40px; text-align:center; } .identity-cta>.cta-welder { margin:0 auto 20px; width:180px; } .identity-cta h3 { font-size:36px; } .identity-cta>.button { margin-top:30px; width:100%; }
-  .service-element { right:-100px; top:-50px; width:300px; }
   .about-visual { min-height:430px; } .about-stamp { bottom:20px; left:20px; padding:12px 15px; } .about-stamp img { width:175px; } .pillars { grid-template-columns:1fr; } .pillar:nth-child(odd) { border-right:0; margin-right:0; }
   .service-grid { grid-template-columns:1fr; } .service-card { aspect-ratio:.82; } .materials { grid-template-columns:1fr; }
   .gallery { display:flex; flex-direction:column; } .gallery-item { height:320px; } .contact-actions .button { width:100%; }
