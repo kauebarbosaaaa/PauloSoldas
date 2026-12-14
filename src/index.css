@@ -70,6 +70,21 @@ h2 em,.hero h1 em { color:#1800ad; font-weight:400; }
 .home-value-card i svg { height:100%; width:100%; }
 .home-value-card h3 { font-family:"DM Serif Display",serif; font-size:30px; font-weight:400; margin-top:42px; text-transform:uppercase; }
 .home-value-card>p { color:#696971; font-size:10px; line-height:1.7; margin-top:13px; }
+.process-section { background:#111216; color:white; padding:120px 5vw; }
+.process-heading { align-items:end; display:flex; justify-content:space-between; margin:0 auto 70px; max-width:1340px; }
+.process-heading h2 { font-family:"DM Serif Display",serif; font-size:clamp(52px,5vw,78px); font-weight:400; letter-spacing:-.04em; line-height:.96; margin-top:25px; }
+.process-heading h2 em { color:var(--blue); font-style:normal; }
+.process-steps { display:grid; grid-template-columns:repeat(4,1fr); margin:0 auto; max-width:1340px; }
+.process-step { border-top:1px solid #34353c; min-height:275px; padding:28px 32px 0 0; position:relative; transition:transform .3s ease; }
+.process-step:not(:last-child) { margin-right:28px; }
+.process-step:hover { transform:translateY(-5px); }
+.process-step>div { align-items:center; display:flex; gap:15px; }
+.process-step>div>span { color:var(--blue); font-family:"DM Serif Display",serif; font-size:18px; }
+.process-step>div>i { background:#34353c; height:1px; overflow:hidden; position:relative; width:48px; }
+.process-step>div>i::after { background:var(--blue); content:""; inset:0; position:absolute; transform:translateX(-100%); transition:transform .35s ease; }
+.process-step:hover>div>i::after { transform:none; }
+.process-step h3 { font-family:"DM Serif Display",serif; font-size:27px; font-weight:400; line-height:1.12; margin-top:48px; max-width:260px; }
+.process-step>p { color:#8e8e96; font-size:10px; line-height:1.75; margin-top:18px; max-width:270px; }
 .page-portals { background:white; display:grid; gap:7vw; grid-template-columns:.65fr 1.35fr; padding:120px 5vw; }
 .page-portals-intro>span { color:var(--blue); font-size:9px; font-weight:700; letter-spacing:.18em; text-transform:uppercase; }
 .page-portals-intro h2 { font-family:"DM Serif Display",serif; font-size:clamp(44px,4.5vw,70px); font-weight:400; letter-spacing:-.035em; line-height:1; margin-top:22px; }
@@ -302,6 +317,8 @@ footer { background:#f7f6f2; color:var(--ink); padding:80px 5vw 25px; }
   .inner-page { padding-top:82px; } .page-portals { grid-template-columns:1fr; padding:80px 24px; }
   .home-about { grid-template-columns:1fr; } .home-about-image { min-height:540px; } .home-about-copy { padding:80px 24px; }
   .home-values { grid-template-columns:1fr; } .home-value-card { border-right:0; min-height:230px; padding:34px 24px; }
+  .process-section { padding:90px 24px; } .process-heading { align-items:flex-start; flex-direction:column; gap:25px; } .process-steps { grid-template-columns:1fr 1fr; gap:45px 20px; }
+  .process-step:not(:last-child) { margin-right:0; }
   .hero-content { padding:180px 24px 130px; } .hero h1 { font-size:clamp(51px,14vw,76px); } .hero-foot { bottom:25px; left:24px; right:24px; } .scroll-cue { display:none; }
   .statement,.difference { display:block; padding:90px 24px; } .statement-number,.difference-label { display:none; } .statement-text { gap:20px; grid-template-columns:1fr; }
   .identity { padding:90px 24px; } .identity-intro { display:block; margin-bottom:80px; } .identity-intro>p { margin-top:30px; }
@@ -318,6 +335,7 @@ footer { background:#f7f6f2; color:var(--ink); padding:80px 5vw 25px; }
 @media (max-width:560px) {
   .hero { min-height:750px; } .hero h1 { font-size:50px; } .hero-content>p { font-size:13px; } .hero-actions .button { width:100%; }
   .home-about-image { min-height:420px; } .home-about-copy h2 { font-size:47px; }
+  .process-heading h2 { font-size:47px; } .process-steps { grid-template-columns:1fr; } .process-step { min-height:230px; }
   .page-portals-grid { grid-template-columns:1fr; } .page-portals-grid>a { min-height:210px; }
   .statement-copy h2,.section-head h2,.work-heading h2,.difference-main h2,.contact h2 { font-size:46px; }
   .identity-intro h2 { font-size:49px; } .identity-chapter { gap:35px; } .chapter-image,.chapter-image-tall,.chapter-image-wide { height:390px; }

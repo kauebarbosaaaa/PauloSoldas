@@ -211,6 +211,26 @@ export default function Site({ page }: { page: SitePage }) {
             ))}
           </div>
         </section>
+        <section className="process-section">
+          <div className="process-heading reveal">
+            <div className="eyebrow light"><span />Como funciona</div>
+            <h2>Do primeiro contato<br /><em>à entrega.</em></h2>
+          </div>
+          <div className="process-steps">
+            {[
+              ["01", "Manda foto / chama no WhatsApp", "Envie foto do serviço ou da peça e conte o que precisa."],
+              ["02", "Recebe orçamento", "Analisamos o serviço e enviamos o orçamento com clareza."],
+              ["03", "Aprovamos e executamos", "Com sua aprovação, partimos para a execução do trabalho."],
+              ["04", "Entrega com qualidade", "Você recebe o serviço conferido e com acabamento caprichado."],
+            ].map(([number, title, text]) => (
+              <article className="process-step reveal" key={number}>
+                <div><span>{number}</span><i /></div>
+                <h3>{title}</h3>
+                <p>{text}</p>
+              </article>
+            ))}
+          </div>
+        </section>
         <section className="page-portals">
           <div className="page-portals-intro reveal"><span>Explore a Paulo Soldas</span><h2>Conheça cada parte<br />da nossa história.</h2></div>
           <div className="page-portals-grid">
