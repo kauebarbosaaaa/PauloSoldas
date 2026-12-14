@@ -80,6 +80,7 @@ export default function Site({ page }: { page: SitePage }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeImage, setActiveImage] = useState<(typeof gallery)[number] | null>(null);
   const [activeMaterial, setActiveMaterial] = useState<number | null>(null);
+  const [contactChooserOpen, setContactChooserOpen] = useState(false);
 
   useEffect(() => {
     const observer = new IntersectionObserver((entries) => {
@@ -353,7 +354,39 @@ export default function Site({ page }: { page: SitePage }) {
         <div className="footer-bottom"><span>© 2026 Paulo Soldas. Todos os direitos reservados.</span><a href="/">Voltar ao início ↑</a></div>
       </footer>
 
-      <a className="whatsapp-float" href={pauloWhatsapp} target="_blank" rel="noreferrer" aria-label="Conversar com Paulo pelo WhatsApp"><Icon name="whatsapp" size={27} /><span>Fale com Paulo</span></a>
+      {contactChooserOpen && (
+        <div className="contact-picker" role="dialog" aria-modal="false" aria-labelledby="contact-picker-title">
+          <div className="contact-picker-head">
+            <div>
+              <small>Atendimento via WhatsApp</small>
+              <strong id="contact-picker-title">Com quem deseja falar?</strong>
+            </div>
+            <button onClick={() => setContactChooserOpen(false)} aria-label="Fechar opções de contato"><Icon name="close" size={20} /></button>
+          </div>
+          <div className="contact-picker-options">
+            <a href={pauloWhatsapp} target="_blank" rel="noreferrer" onClick={() => setContactChooserOpen(false)}>
+              <i><Icon name="whatsapp" /></i>
+              <span><strong>Paulo</strong><small>(11) 97092-2240</small></span>
+              <Icon name="arrow" size={18} />
+            </a>
+            <a href={richardWhatsapp} target="_blank" rel="noreferrer" onClick={() => setContactChooserOpen(false)}>
+              <i><Icon name="whatsapp" /></i>
+              <span><strong>Richard</strong><small>(11) 97306-1109</small></span>
+              <Icon name="arrow" size={18} />
+            </a>
+          </div>
+        </div>
+      )}
+
+      <button
+        className={`whatsapp-float ${contactChooserOpen ? "active" : ""}`}
+        onClick={() => setContactChooserOpen((open) => !open)}
+        aria-expanded={contactChooserOpen}
+        aria-controls="contact-picker-title"
+        aria-label="Escolher contato do WhatsApp"
+      >
+        <Icon name="whatsapp" size={27} /><span>Fale conosco</span>
+      </button>
 
       {activeImage && <div className="lightbox" role="dialog" aria-modal="true">
         <button className="lightbox-close" onClick={() => setActiveImage(null)} aria-label="Fechar imagem"><Icon name="close" size={28} /></button>
