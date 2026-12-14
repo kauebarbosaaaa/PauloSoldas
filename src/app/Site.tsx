@@ -327,7 +327,7 @@ export default function Site({ page }: { page: SitePage }) {
           <div className="materials reveal">
             <div className="materials-heading">
               <span>Materiais trabalhados</span>
-              <h3>Especialidade em diferentes ligas e metais.</h3>
+              <h3>Especialidade em <em>diferentes ligas e metais.</em></h3>
               <p>Processos definidos de acordo com cada material e aplicação.</p>
             </div>
             <div className="materials-grid">

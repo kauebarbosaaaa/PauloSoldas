@@ -159,6 +159,7 @@ h2 em,.hero h1 em { color:#1800ad; font-weight:400; }
 .materials-heading { align-self:center; position:relative; z-index:1; }
 .materials-heading>span { color:#1800ad; font-size:9px; font-weight:700; letter-spacing:.18em; text-transform:uppercase; }
 .materials-heading h3 { font-family:"DM Serif Display",serif; font-size:clamp(32px,3vw,46px); font-weight:400; letter-spacing:-.025em; line-height:1.05; margin:20px 0; max-width:430px; }
+.materials-heading h3 em { color:var(--blue); font-style:normal; }
 .materials-heading p { color:#696971; font-size:10px; line-height:1.7; max-width:320px; }
 .materials-grid { border-left:1px solid #cfcdc7; border-top:1px solid #cfcdc7; display:grid; grid-template-columns:1fr 1fr; position:relative; z-index:1; }
 .material-item { align-items:center; border-bottom:1px solid #cfcdc7; border-right:1px solid #cfcdc7; cursor:pointer; display:grid; gap:18px; grid-template-columns:30px 1fr auto; min-height:82px; padding:0 22px; text-align:left; transition:background .25s ease,color .25s ease; }
