@@ -29,6 +29,45 @@ const services = [
   { number: "04", title: "Instalações técnicas", text: "Soluções industriais executadas em conformidade com padrões técnicos e práticas de segurança.", image: "/images/reference/metal-industrial.jpeg" },
 ];
 
+const specializedServices = [
+  {
+    number: "01",
+    label: "Alumínio",
+    title: "Solda em Alumínio",
+    text: "Reparos e fabricação com acabamento limpo, resistência e precisão para peças e componentes de alumínio.",
+  },
+  {
+    number: "02",
+    label: "Inox",
+    title: "Solda em Inox / Aço Inoxidável",
+    text: "Soldagem técnica em inox para peças, equipamentos e estruturas que exigem higiene, durabilidade e estética.",
+  },
+  {
+    number: "03",
+    label: "Cobre e bronze",
+    title: "Solda em Cobre e Bronze",
+    text: "Uniões seguras e acabamento cuidadoso para tubulações, peças decorativas e componentes especiais.",
+  },
+  {
+    number: "04",
+    label: "Ferro",
+    title: "Solda em Ferro / Ferrosos",
+    text: "Reparos robustos e fabricação em ferro para uso diário, industrial e estrutural.",
+  },
+  {
+    number: "05",
+    label: "Metalon",
+    title: "Estruturas em Metalon",
+    text: "Portões, coberturas, mezaninos e escadas. Projeto, fabricação e instalação com estrutura firme e acabamento caprichado.",
+  },
+  {
+    number: "06",
+    label: "Sob medida",
+    title: "Peças Industriais e Sob Medida",
+    text: "Desenvolvimento de peças sob medida e apoio à LM Usinagem para demandas industriais e personalizadas.",
+  },
+];
+
 const gallery = [
   { src: "/images/reference/tig.jpg", title: "Precisão em cada união", category: "Soldagem TIG" },
   { src: "/images/reference/banner-industrial.jpg", title: "Estruturas resistentes", category: "Montagem industrial" },
@@ -81,6 +120,7 @@ export default function Site({ page }: { page: SitePage }) {
   const [activeImage, setActiveImage] = useState<(typeof gallery)[number] | null>(null);
   const [activeMaterial, setActiveMaterial] = useState<number | null>(null);
   const [contactChooserOpen, setContactChooserOpen] = useState(false);
+  const [activeServiceCard, setActiveServiceCard] = useState(0);
 
   useEffect(() => {
     const observer = new IntersectionObserver((entries) => {
@@ -252,6 +292,37 @@ export default function Site({ page }: { page: SitePage }) {
             <img src={service.image} alt="" /><div className="service-overlay" /><span className="service-number">{service.number}</span>
             <div className="service-copy"><h3>{service.title}</h3><p>{service.text}</p><span className="service-link">Serviço especializado <Icon name="arrow" /></span></div>
           </article>)}</div>
+          <div className="what-we-do">
+            <div className="what-we-do-head reveal">
+              <div>
+                <div className="eyebrow light"><span />O que fazemos</div>
+                <h3>Serviços</h3>
+              </div>
+              <p>Soldagem especializada para peças, estruturas e demandas industriais — do reparo à fabricação sob medida.</p>
+            </div>
+            <div className="specialized-service-grid">
+              {specializedServices.map((service, index) => (
+                <article
+                  className={`specialized-service-card reveal ${activeServiceCard === index ? "active" : ""}`}
+                  key={service.number}
+                  tabIndex={0}
+                  onClick={() => setActiveServiceCard(index)}
+                  onFocus={() => setActiveServiceCard(index)}
+                  onMouseEnter={() => setActiveServiceCard(index)}
+                >
+                  <div className="specialized-service-top">
+                    <span>{service.number}</span>
+                    <small>{service.label}</small>
+                  </div>
+                  <h4>{service.title}</h4>
+                  <p>{service.text}</p>
+                  <a href="https://wa.me/5511970922240" target="_blank" rel="noreferrer">
+                    Pedir orçamento <Icon name="arrow" size={18} />
+                  </a>
+                </article>
+              ))}
+            </div>
+          </div>
           <div className="materials reveal">
             <div className="materials-heading">
               <span>Materiais trabalhados</span>
