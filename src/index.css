@@ -100,6 +100,9 @@ h2 em,.hero h1 em { color:#1800ad; font-weight:400; }
 .identity-cta>div>span { color:#1800ad; font-size:8px; font-weight:700; letter-spacing:.17em; text-transform:uppercase; }
 .identity-cta h3 { font-family:"DM Serif Display",serif; font-size:clamp(38px,4vw,60px); font-weight:400; letter-spacing:-.03em; line-height:1; margin:14px 0 18px; text-transform:uppercase; }
 .identity-cta p { color:#98989f; font-size:12px; line-height:1.7; max-width:650px; }
+.identity-cta-actions { align-items:flex-start; display:flex; flex-direction:column; gap:18px; }
+.channel-link { align-items:center; border-bottom:1px solid #ffffff4d; color:white; display:flex; font-size:8px; font-weight:700; gap:10px; letter-spacing:.12em; padding:0 0 8px; text-transform:uppercase; transition:border-color .2s ease,color .2s ease; }
+.channel-link:hover { border-color:var(--blue); color:var(--blue); }
 .about { display:grid; grid-template-columns:1fr 1fr; min-height:750px; }
 .about-visual { min-height:760px; overflow:hidden; position:relative; }
 .about-visual>img { height:100%; object-fit:cover; width:100%; }
@@ -185,6 +188,10 @@ h2 em,.hero h1 em { color:#1800ad; font-weight:400; }
 .contact-details small { color:#777780; font-size:8px; font-weight:600; letter-spacing:.15em; text-transform:uppercase; }
 .contact-details strong { font-size:12px; font-style:normal; font-weight:500; line-height:1.6; }
 .contact-details em { color:#777780; font-size:9px; font-style:normal; }
+.contact-channel-link { align-items:center; border-top:1px solid #2b2c31; color:#d0d0d4; display:grid; font-size:9px; font-weight:700; gap:8px 14px; grid-template-columns:1fr auto; letter-spacing:.1em; margin-top:28px; padding-top:20px; text-transform:uppercase; transition:color .2s ease; }
+.contact-channel-link>span { color:#777780; font-size:8px; font-weight:600; grid-column:1/-1; letter-spacing:.14em; }
+.contact-channel-link>svg { grid-column:2; grid-row:2; }
+.contact-channel-link:hover { color:var(--blue); }
 .map-wrap { min-height:850px; overflow:hidden; position:relative; }
 .map-wrap iframe { filter:grayscale(1) contrast(1.05); height:100%; inset:0; position:absolute; width:100%; }
 .map-card { background:white; bottom:35px; color:var(--ink); display:flex; flex-direction:column; left:35px; padding:23px 27px; position:absolute; width:250px; }
@@ -198,6 +205,7 @@ footer { background:#f7f6f2; color:var(--ink); padding:80px 5vw 25px; }
 .footer-nav,.footer-social { display:flex; flex-direction:column; gap:14px; }
 .footer-nav>span,.footer-social>span { color:#67676f; font-size:8px; font-weight:700; letter-spacing:.16em; margin-bottom:8px; text-transform:uppercase; }
 .footer-nav a,.footer-social a { align-items:center; color:#4e4e56; display:flex; font-size:11px; gap:10px; }
+.footer-social .footer-linktree { color:var(--blue); font-size:9px; font-weight:700; letter-spacing:.08em; margin-top:8px; text-transform:uppercase; }
 .facebook { font-family:Arial,sans-serif; font-size:18px; text-align:center; width:20px; }
 .footer-bottom { border-top:1px solid #d8d7d2; color:#77777e; display:flex; font-size:8px; justify-content:space-between; letter-spacing:.08em; margin:70px auto 0; max-width:1340px; padding-top:22px; text-transform:uppercase; }
 .whatsapp-float { align-items:center; background:#25d366; border-radius:50px; bottom:24px; box-shadow:0 10px 30px #0004; color:#07190e; display:flex; font-size:9px; font-weight:700; gap:9px; letter-spacing:.08em; padding:13px 18px; position:fixed; right:24px; text-transform:uppercase; transition:.18s; z-index:20; }
@@ -232,7 +240,7 @@ footer { background:#f7f6f2; color:var(--ink); padding:80px 5vw 25px; }
   .identity-chapter.reverse .chapter-image,.identity-chapter.reverse .chapter-copy { grid-column:1; grid-row:auto; }
   .identity-chapter.reverse .chapter-image { grid-row:1; } .chapter-copy { max-width:none; } .chapter-image,.chapter-image-tall,.chapter-image-wide { height:520px; }
   .values-chapter { grid-template-columns:1fr; padding:70px 0; }
-  .identity-cta { grid-template-columns:180px 1fr; min-height:340px; padding:40px; } .identity-cta>.cta-welder { width:180px; } .identity-cta>.button { grid-column:2; justify-self:start; }
+  .identity-cta { grid-template-columns:180px 1fr; min-height:340px; padding:40px; } .identity-cta>.cta-welder { width:180px; } .identity-cta-actions { grid-column:2; justify-self:start; }
   .about,.contact { grid-template-columns:1fr; } .about-visual { min-height:550px; } .about-content,.contact-info { padding:80px 24px; }
   .services { padding:90px 24px 75px; } .section-head { display:block; } .section-head>p { margin-top:30px; }
   .work { display:block; padding:90px 24px; } .work-heading { position:static; } .gallery { margin-top:50px; }
@@ -244,7 +252,7 @@ footer { background:#f7f6f2; color:var(--ink); padding:80px 5vw 25px; }
   .statement-copy h2,.section-head h2,.work-heading h2,.difference-main h2,.contact h2 { font-size:46px; }
   .identity-intro h2 { font-size:49px; } .identity-chapter { gap:35px; } .chapter-image,.chapter-image-tall,.chapter-image-wide { height:390px; }
   .chapter-copy h3,.values-heading h3 { font-size:40px; } .values-grid { grid-template-columns:1fr; } .values-grid>div:nth-child(odd) { border-right:0; margin-right:0; }
-  .identity-cta { display:block; padding:30px 25px 40px; text-align:center; } .identity-cta>.cta-welder { margin:0 auto 20px; width:180px; } .identity-cta h3 { font-size:36px; } .identity-cta>.button { margin-top:30px; width:100%; }
+  .identity-cta { display:block; padding:30px 25px 40px; text-align:center; } .identity-cta>.cta-welder { margin:0 auto 20px; width:180px; } .identity-cta h3 { font-size:36px; } .identity-cta-actions { align-items:stretch; margin-top:30px; } .identity-cta-actions>.button { width:100%; } .channel-link { align-self:center; }
   .about-visual { min-height:430px; } .about-stamp { bottom:20px; left:20px; padding:12px 15px; } .about-stamp img { width:175px; } .pillars { grid-template-columns:1fr; } .pillar:nth-child(odd) { border-right:0; margin-right:0; }
   .service-grid { grid-template-columns:1fr; } .service-card { aspect-ratio:.82; } .materials { padding:38px 24px; }
   .materials-grid { grid-template-columns:1fr; } .material-item { min-height:74px; } .material-detail { padding:34px 24px; }

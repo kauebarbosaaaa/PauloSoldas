@@ -4,6 +4,7 @@ const pauloWhatsapp =
   "https://wa.me/5511970922240?text=Ol%C3%A1%2C%20gostaria%20de%20solicitar%20um%20or%C3%A7amento.";
 const richardWhatsapp =
   "https://wa.me/5511973061109?text=Ol%C3%A1%2C%20gostaria%20de%20solicitar%20um%20or%C3%A7amento.";
+const linktreeUrl = "https://linktr.ee/paulosoldas";
 
 type IconName = "arrow" | "close" | "expand" | "instagram" | "location" | "menu" | "phone" | "whatsapp";
 
@@ -223,7 +224,10 @@ export default function Site({ page }: { page: SitePage }) {
               <h3>Mais do que soldar,<br />construímos confiança.</h3>
               <p>Conte-nos sobre seu projeto. Nossa equipe está preparada para entender sua necessidade e encontrar a melhor solução.</p>
             </div>
-            <a className="button button-primary" href={pauloWhatsapp} target="_blank" rel="noreferrer">Solicitar atendimento <Icon name="arrow" /></a>
+            <div className="identity-cta-actions">
+              <a className="button button-primary" href={pauloWhatsapp} target="_blank" rel="noreferrer">Solicitar atendimento <Icon name="arrow" /></a>
+              <a className="channel-link" href={linktreeUrl} target="_blank" rel="noreferrer">Conheça nossos canais <Icon name="arrow" size={17} /></a>
+            </div>
           </div>
         </section>
         )}
@@ -326,6 +330,11 @@ export default function Site({ page }: { page: SitePage }) {
               <a className="button button-outline" href={richardWhatsapp} target="_blank" rel="noreferrer">Falar com Richard <Icon name="arrow" /></a>
               <a className="button button-ghost" href="https://www.google.com/maps/dir/?api=1&destination=R.%20Lu%C3%ADs%20Nunes%2C%20417%20-%20Jardim%20da%20Serra%2C%20Cabre%C3%BAva%20-%20SP%2C%2013315-000" target="_blank" rel="noreferrer">Traçar rota</a>
             </div>
+            <a className="contact-channel-link" href={linktreeUrl} target="_blank" rel="noreferrer">
+              <span>Prefere outro canal?</span>
+              Explore nossos canais de contato
+              <Icon name="arrow" size={17} />
+            </a>
           </div>
           <div className="map-wrap reveal">
             <iframe title="Localização da Paulo Soldas" src="https://www.google.com/maps?q=R.%20Lu%C3%ADs%20Nunes%2C%20417%20-%20Jardim%20da%20Serra%2C%20Cabre%C3%BAva%20-%20SP%2C%2013315-000&output=embed" loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
@@ -339,7 +348,7 @@ export default function Site({ page }: { page: SitePage }) {
         <div className="footer-main">
           <div className="footer-brand"><img src="/images/brand/logo-oficial-vertical-vetor.svg" alt="Paulo Soldas — Tradição e resistência" /><p>Unindo força, confiança e qualidade<br />em cada solda.</p></div>
           <div className="footer-nav"><span>Navegação</span><a href="/quem-somos">Quem somos</a><a href="/servicos">Serviços</a><a href="/trabalhos">Nosso trabalho</a><a href="/contato">Contato</a></div>
-          <div className="footer-social"><span>Acompanhe</span><a href="https://www.instagram.com/paulo_soldas" target="_blank" rel="noreferrer"><Icon name="instagram" /> Instagram</a><a href="https://www.facebook.com/PPsoldas" target="_blank" rel="noreferrer"><b className="facebook">f</b> Facebook</a></div>
+          <div className="footer-social"><span>Acompanhe</span><a href="https://www.instagram.com/paulo_soldas" target="_blank" rel="noreferrer"><Icon name="instagram" /> Instagram</a><a href="https://www.facebook.com/PPsoldas" target="_blank" rel="noreferrer"><b className="facebook">f</b> Facebook</a><a className="footer-linktree" href={linktreeUrl} target="_blank" rel="noreferrer"><Icon name="arrow" /> Central de links</a></div>
         </div>
         <div className="footer-bottom"><span>© 2026 Paulo Soldas. Todos os direitos reservados.</span><a href="/">Voltar ao início ↑</a></div>
       </footer>
