@@ -35,15 +35,6 @@ const gallery = [
   { src: "/images/reference/soldagem-argonio.jpg", title: "Técnica e acabamento", category: "Soldas especiais" },
 ];
 
-const pillars = [
-  ["Qualidade", "Materiais adequados e alto padrão de execução."],
-  ["Segurança", "Boas práticas em todas as etapas do trabalho."],
-  ["Confiança", "Relações transparentes e entregas consistentes."],
-  ["Precisão", "Atenção técnica aos detalhes de cada projeto."],
-  ["Durabilidade", "Soluções pensadas para desempenho contínuo."],
-  ["Compromisso", "Atendimento próximo e foco no resultado."],
-];
-
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeImage, setActiveImage] = useState<(typeof gallery)[number] | null>(null);
@@ -94,28 +85,93 @@ export default function App() {
           <div className="hero-foot"><span>Tradição e resistência</span><span className="scroll-cue"><i />Role para conhecer</span></div>
         </section>
 
-        <section className="statement">
-          <div className="statement-number">01</div>
-          <div className="statement-copy reveal">
-            <div className="eyebrow"><span />Sobre nós</div>
-            <h2>Força para unir.<br /><em>Experiência para durar.</em></h2>
-            <div className="statement-text">
-              <p>A Paulo Soldas nasceu com o compromisso de oferecer soluções em soldagem com qualidade, segurança e confiança.</p>
-              <p>Atuamos com seriedade e responsabilidade, utilizando técnicas adequadas, materiais de qualidade e mão de obra capacitada para garantir resultados duráveis e seguros.</p>
+        <section className="identity" id="sobre">
+          <div className="identity-intro reveal">
+            <div>
+              <div className="eyebrow"><span />Quem somos nós?</div>
+              <h2>Precisão técnica.<br /><em>Relações sólidas.</em></h2>
             </div>
+            <p>Uma atuação construída com experiência prática, atenção aos detalhes e compromisso com resultados seguros, duráveis e confiáveis.</p>
           </div>
-        </section>
 
-        <section className="about" id="sobre">
-          <div className="about-visual reveal">
-            <img src="/images/reference/metal-industrial.jpeg" alt="Detalhe de estrutura metálica industrial" />
-            <div className="about-stamp"><img src="/images/brand/logo-oficial-transparente.png" alt="Paulo Soldas" /></div>
-          </div>
-          <div className="about-content reveal">
-            <span className="section-kicker">Nossa essência</span>
-            <h2>União, resistência e precisão.</h2>
-            <p>A solda vai além do processo técnico. Ela representa valores que fazem parte do nosso dia a dia e orientam cada decisão, do planejamento à entrega final.</p>
-            <div className="pillars">{pillars.map(([title, text], i) => <div className="pillar" key={title}><span>{String(i + 1).padStart(2, "0")}</span><div><h3>{title}</h3><p>{text}</p></div></div>)}</div>
+          <article className="identity-chapter">
+            <div className="chapter-image reveal">
+              <img src="/images/reference/soldagem-argonio.jpg" alt="Processo técnico de soldagem" />
+              <span>Soldagem especializada</span>
+            </div>
+            <div className="chapter-copy reveal">
+              <span className="chapter-number">01 — Nossa empresa</span>
+              <h3>Seriedade em cada trabalho realizado.</h3>
+              <p>A Paulo Soldas é uma empresa especializada em serviços de soldagem e montagens industriais, atuando com seriedade, precisão técnica e compromisso com a qualidade.</p>
+              <p>Atendemos clientes de diferentes setores com soluções completas, seguras e duráveis, sempre alinhadas às necessidades específicas de cada projeto.</p>
+            </div>
+          </article>
+
+          <article className="identity-chapter reverse">
+            <div className="chapter-image reveal">
+              <img src="/images/reference/tig.jpg" alt="Execução de soldagem TIG" />
+              <span>Técnica aplicada</span>
+            </div>
+            <div className="chapter-copy reveal">
+              <span className="chapter-number">02 — Nossa especialidade</span>
+              <h3>O processo certo para cada material.</h3>
+              <p>Executamos soldas especiais em alumínio, bronze, cobre, inox, aço, latão e ferro fundido, utilizando processos consagrados e eficientes.</p>
+              <div className="process-list">
+                {["TIG", "MIG", "MAG", "Brazagem"].map((process, index) => (
+                  <span key={process}><small>0{index + 1}</small>{process}</span>
+                ))}
+              </div>
+            </div>
+          </article>
+
+          <article className="identity-chapter">
+            <div className="chapter-image chapter-image-tall reveal">
+              <img src="/images/reference/metal-industrial.jpeg" alt="Estrutura metálica industrial" />
+              <span>Resistência estrutural</span>
+            </div>
+            <div className="chapter-copy reveal">
+              <span className="chapter-number">03 — Nossa experiência</span>
+              <h3>Montagens pensadas para desempenho.</h3>
+              <p>Realizamos montagens industriais que abrangem estruturas metálicas, conjuntos mecânicos e instalações técnicas.</p>
+              <p>Cada execução busca garantir alinhamento, resistência estrutural e conformidade com padrões técnicos e de segurança, da análise inicial à finalização do trabalho.</p>
+              <div className="chapter-tags"><span>Estruturas metálicas</span><span>Conjuntos mecânicos</span><span>Instalações técnicas</span></div>
+            </div>
+          </article>
+
+          <article className="identity-chapter reverse">
+            <div className="chapter-image chapter-image-wide reveal">
+              <img src="/images/reference/banner-industrial.jpg" alt="Trabalho técnico em ambiente industrial" />
+              <span>Soluções sob medida</span>
+            </div>
+            <div className="chapter-copy reveal">
+              <span className="chapter-number">04 — Nosso compromisso</span>
+              <h3>Entender primeiro. Resolver com precisão.</h3>
+              <p>A Paulo Soldas valoriza o relacionamento transparente e profissional, oferecendo atendimento próximo, orientação técnica e soluções personalizadas.</p>
+              <p>Nosso compromisso vai além da execução: buscamos compreender cada necessidade para entregar resultados confiáveis que agreguem valor e segurança aos projetos.</p>
+            </div>
+          </article>
+
+          <article className="values-chapter reveal">
+            <div className="values-heading">
+              <span className="chapter-number">05 — Nossos valores</span>
+              <h3>Princípios que sustentam cada entrega.</h3>
+              <p>Trabalhamos pautados por valores sólidos, investindo constantemente em técnica, capacitação e aperfeiçoamento dos processos.</p>
+            </div>
+            <div className="values-grid">
+              {["Ética", "Responsabilidade", "Respeito", "Qualidade", "Melhoria contínua"].map((value, index) => (
+                <div key={value}><span>0{index + 1}</span><strong>{value}</strong></div>
+              ))}
+            </div>
+          </article>
+
+          <div className="identity-cta reveal">
+            <img src="/images/brand/logo-oficial-transparente.png" alt="Paulo Soldas" />
+            <div>
+              <span>Tradição e resistência</span>
+              <h3>Mais do que soldar,<br />construímos confiança.</h3>
+              <p>Conte-nos sobre seu projeto. Nossa equipe está preparada para entender sua necessidade e encontrar a melhor solução.</p>
+            </div>
+            <a className="button button-primary" href={pauloWhatsapp} target="_blank" rel="noreferrer">Solicitar atendimento <Icon name="arrow" /></a>
           </div>
         </section>
 
