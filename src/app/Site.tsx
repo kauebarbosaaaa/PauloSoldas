@@ -96,7 +96,7 @@ export default function Site({ page }: { page: SitePage }) {
   return (
     <div className="site-shell">
       <header className="header">
-        <a href="/" className="brand" aria-label="Paulo Soldas — início"><img src="/images/brand/logo-oficial-horizontal-original.png" alt="Paulo Soldas — Qualidade e precisão em solda" /></a>
+        <a href="/" className="brand" aria-label="Paulo Soldas — início"><img src="/images/brand/logo-oficial-horizontal-vetor.svg" alt="Paulo Soldas — Qualidade e precisão em solda" /></a>
         <nav className="desktop-nav" aria-label="Navegação principal">
           <a href="/quem-somos">Quem somos</a><a href="/servicos">Serviços</a><a href="/trabalhos">Trabalhos</a><a href="/contato">Contato</a>
         </nav>
@@ -105,7 +105,7 @@ export default function Site({ page }: { page: SitePage }) {
       </header>
 
       <div className={`mobile-menu ${menuOpen ? "open" : ""}`}>
-        <div className="mobile-menu-head"><img src="/images/brand/logo-oficial-horizontal-original.png" alt="Paulo Soldas" /><button aria-label="Fechar menu" onClick={() => setMenuOpen(false)}><Icon name="close" size={28} /></button></div>
+        <div className="mobile-menu-head"><img src="/images/brand/logo-oficial-horizontal-vetor.svg" alt="Paulo Soldas" /><button aria-label="Fechar menu" onClick={() => setMenuOpen(false)}><Icon name="close" size={28} /></button></div>
         <nav>{[["Início", "/"], ["Quem somos", "/quem-somos"], ["Serviços", "/servicos"], ["Trabalhos", "/trabalhos"], ["Contato", "/contato"]].map(([label, href], i) => <a href={href} onClick={() => setMenuOpen(false)} key={href}><span>0{i + 1}</span>{label}</a>)}</nav>
         <a className="button button-primary" href={pauloWhatsapp}>Falar pelo WhatsApp</a>
       </div>
@@ -329,7 +329,7 @@ export default function Site({ page }: { page: SitePage }) {
           </div>
           <div className="map-wrap reveal">
             <iframe title="Localização da Paulo Soldas" src="https://www.google.com/maps?q=R.%20Lu%C3%ADs%20Nunes%2C%20417%20-%20Jardim%20da%20Serra%2C%20Cabre%C3%BAva%20-%20SP%2C%2013315-000&output=embed" loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
-            <div className="map-card"><img src="/images/brand/logo-oficial-horizontal-original.png" alt="" /><span>Oficina Paulo Soldas</span><strong>Cabreúva — SP</strong></div>
+            <div className="map-card"><img src="/images/brand/logo-oficial-horizontal-vetor.svg" alt="" /><span>Oficina Paulo Soldas</span><strong>Cabreúva — SP</strong></div>
           </div>
         </section>
         )}
@@ -337,7 +337,7 @@ export default function Site({ page }: { page: SitePage }) {
 
       <footer>
         <div className="footer-main">
-          <div className="footer-brand"><img src="/images/brand/logo-oficial-vertical-original.png" alt="Paulo Soldas — Tradição e resistência" /><p>Unindo força, confiança e qualidade<br />em cada solda.</p></div>
+          <div className="footer-brand"><img src="/images/brand/logo-oficial-vertical-vetor.svg" alt="Paulo Soldas — Tradição e resistência" /><p>Unindo força, confiança e qualidade<br />em cada solda.</p></div>
           <div className="footer-nav"><span>Navegação</span><a href="/quem-somos">Quem somos</a><a href="/servicos">Serviços</a><a href="/trabalhos">Nosso trabalho</a><a href="/contato">Contato</a></div>
           <div className="footer-social"><span>Acompanhe</span><a href="https://www.instagram.com/paulo_soldas" target="_blank" rel="noreferrer"><Icon name="instagram" /> Instagram</a><a href="https://www.facebook.com/PPsoldas" target="_blank" rel="noreferrer"><b className="facebook">f</b> Facebook</a></div>
         </div>
