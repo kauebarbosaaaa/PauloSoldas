@@ -35,7 +35,9 @@ const gallery = [
   { src: "/images/reference/soldagem-argonio.jpg", title: "Técnica e acabamento", category: "Soldas especiais" },
 ];
 
-export default function App() {
+export type SitePage = "home" | "about" | "services" | "work" | "contact";
+
+export default function Site({ page }: { page: SitePage }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeImage, setActiveImage] = useState<(typeof gallery)[number] | null>(null);
 
@@ -55,21 +57,22 @@ export default function App() {
   return (
     <div className="site-shell">
       <header className="header">
-        <a href="#inicio" className="brand" aria-label="Paulo Soldas — início"><img src="/images/brand/logo-oficial-horizontal-hq.png" alt="Paulo Soldas — Qualidade e precisão em solda" /></a>
+        <a href="/" className="brand" aria-label="Paulo Soldas — início"><img src="/images/brand/logo-oficial-horizontal-original.png" alt="Paulo Soldas — Qualidade e precisão em solda" /></a>
         <nav className="desktop-nav" aria-label="Navegação principal">
-          <a href="#sobre">Sobre</a><a href="#servicos">Serviços</a><a href="#trabalhos">Trabalhos</a><a href="#diferenciais">Diferenciais</a><a href="#contato">Contato</a>
+          <a href="/quem-somos">Quem somos</a><a href="/servicos">Serviços</a><a href="/trabalhos">Trabalhos</a><a href="/contato">Contato</a>
         </nav>
         <a href={pauloWhatsapp} target="_blank" rel="noreferrer" className="header-cta">Solicitar orçamento <Icon name="arrow" size={18} /></a>
         <button className="menu-button" aria-label="Abrir menu" onClick={() => setMenuOpen(true)}><Icon name="menu" size={26} /></button>
       </header>
 
       <div className={`mobile-menu ${menuOpen ? "open" : ""}`}>
-        <div className="mobile-menu-head"><img src="/images/brand/logo-oficial-horizontal-hq.png" alt="Paulo Soldas" /><button aria-label="Fechar menu" onClick={() => setMenuOpen(false)}><Icon name="close" size={28} /></button></div>
-        <nav>{[["Sobre", "#sobre"], ["Serviços", "#servicos"], ["Trabalhos", "#trabalhos"], ["Diferenciais", "#diferenciais"], ["Contato", "#contato"]].map(([label, href], i) => <a href={href} onClick={() => setMenuOpen(false)} key={href}><span>0{i + 1}</span>{label}</a>)}</nav>
+        <div className="mobile-menu-head"><img src="/images/brand/logo-oficial-horizontal-original.png" alt="Paulo Soldas" /><button aria-label="Fechar menu" onClick={() => setMenuOpen(false)}><Icon name="close" size={28} /></button></div>
+        <nav>{[["Início", "/"], ["Quem somos", "/quem-somos"], ["Serviços", "/servicos"], ["Trabalhos", "/trabalhos"], ["Contato", "/contato"]].map(([label, href], i) => <a href={href} onClick={() => setMenuOpen(false)} key={href}><span>0{i + 1}</span>{label}</a>)}</nav>
         <a className="button button-primary" href={pauloWhatsapp}>Falar pelo WhatsApp</a>
       </div>
 
-      <main>
+      <main className={page === "home" ? "" : "inner-page"}>
+        {page === "home" && <>
         <section className="hero" id="inicio">
           <img className="hero-image" src="/images/hero-welding.png" alt="Profissional realizando soldagem em ambiente industrial" />
           <div className="hero-shade" />
@@ -78,13 +81,23 @@ export default function App() {
             <h1>Soluções confiáveis,<br /><em>feitas para durar.</em></h1>
             <p>Técnica, segurança e precisão em serviços de soldagem e soluções industriais sob medida.</p>
             <div className="hero-actions">
-              <a className="button button-primary" href="#servicos">Conheça nossos serviços <Icon name="arrow" /></a>
-              <a className="button button-ghost" href="#contato">Entre em contato</a>
+              <a className="button button-primary" href="/servicos">Conheça nossos serviços <Icon name="arrow" /></a>
+              <a className="button button-ghost" href="/contato">Entre em contato</a>
             </div>
           </div>
           <div className="hero-foot"><span>Tradição e resistência</span><span className="scroll-cue"><i />Role para conhecer</span></div>
         </section>
+        <section className="page-portals">
+          <div className="page-portals-intro reveal"><span>Explore a Paulo Soldas</span><h2>Conheça cada parte<br />da nossa história.</h2></div>
+          <div className="page-portals-grid">
+            {[["01", "Quem somos", "Tradição, experiência e compromisso técnico.", "/quem-somos"], ["02", "Serviços", "Soldas especiais e montagens industriais.", "/servicos"], ["03", "Nosso trabalho", "Processos, projetos e resultados.", "/trabalhos"], ["04", "Contato", "Fale com Paulo ou Richard.", "/contato"]].map(([number, title, text, href]) => (
+              <a href={href} key={href}><small>{number}</small><strong>{title}</strong><p>{text}</p><span>Conhecer <Icon name="arrow" size={17} /></span></a>
+            ))}
+          </div>
+        </section>
+        </>}
 
+        {page === "about" && (
         <section className="identity" id="sobre">
           <div className="identity-intro reveal">
             <div>
@@ -174,7 +187,9 @@ export default function App() {
             <a className="button button-primary" href={pauloWhatsapp} target="_blank" rel="noreferrer">Solicitar atendimento <Icon name="arrow" /></a>
           </div>
         </section>
+        )}
 
+        {page === "services" && (
         <section className="services" id="servicos">
           <div className="section-head reveal">
             <div><div className="eyebrow light"><span />Especialidades</div><h2>Domínio técnico.<br /><em>Soluções completas.</em></h2></div>
@@ -201,7 +216,9 @@ export default function App() {
             </div>
           </div>
         </section>
+        )}
 
+        {page === "work" && <>
         <section className="work" id="trabalhos">
           <div className="work-heading reveal">
             <div className="eyebrow"><span />Nosso trabalho</div><h2>Resultados que<br /><em>falam por si.</em></h2>
@@ -225,7 +242,9 @@ export default function App() {
             ].map(([n, title, text]) => <div className="difference-item" key={n}><span>{n}</span><h3>{title}</h3><p>{text}</p></div>)}</div>
           </div>
         </section>
+        </>}
 
+        {page === "contact" && (
         <section className="contact" id="contato">
           <div className="contact-info reveal">
             <div className="eyebrow light"><span />Contato e localização</div><h2>Vamos construir uma<br /><em>solução juntos?</em></h2>
@@ -244,18 +263,19 @@ export default function App() {
           </div>
           <div className="map-wrap reveal">
             <iframe title="Localização da Paulo Soldas" src="https://www.google.com/maps?q=R.%20Lu%C3%ADs%20Nunes%2C%20417%20-%20Jardim%20da%20Serra%2C%20Cabre%C3%BAva%20-%20SP%2C%2013315-000&output=embed" loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
-            <div className="map-card"><img src="/images/brand/logo-oficial-horizontal-hq.png" alt="" /><span>Oficina Paulo Soldas</span><strong>Cabreúva — SP</strong></div>
+            <div className="map-card"><img src="/images/brand/logo-oficial-horizontal-original.png" alt="" /><span>Oficina Paulo Soldas</span><strong>Cabreúva — SP</strong></div>
           </div>
         </section>
+        )}
       </main>
 
       <footer>
         <div className="footer-main">
-          <div className="footer-brand"><img src="/images/brand/logo-oficial-vertical-hq.png" alt="Paulo Soldas — Tradição e resistência" /><p>Unindo força, confiança e qualidade<br />em cada solda.</p></div>
-          <div className="footer-nav"><span>Navegação</span><a href="#sobre">Sobre nós</a><a href="#servicos">Serviços</a><a href="#trabalhos">Nosso trabalho</a><a href="#contato">Contato</a></div>
+          <div className="footer-brand"><img src="/images/brand/logo-oficial-vertical-original.png" alt="Paulo Soldas — Tradição e resistência" /><p>Unindo força, confiança e qualidade<br />em cada solda.</p></div>
+          <div className="footer-nav"><span>Navegação</span><a href="/quem-somos">Quem somos</a><a href="/servicos">Serviços</a><a href="/trabalhos">Nosso trabalho</a><a href="/contato">Contato</a></div>
           <div className="footer-social"><span>Acompanhe</span><a href="https://www.instagram.com/paulo_soldas" target="_blank" rel="noreferrer"><Icon name="instagram" /> Instagram</a><a href="https://www.facebook.com/PPsoldas" target="_blank" rel="noreferrer"><b className="facebook">f</b> Facebook</a></div>
         </div>
-        <div className="footer-bottom"><span>© 2026 Paulo Soldas. Todos os direitos reservados.</span><a href="#inicio">Voltar ao topo ↑</a></div>
+        <div className="footer-bottom"><span>© 2026 Paulo Soldas. Todos os direitos reservados.</span><a href="/">Voltar ao início ↑</a></div>
       </footer>
 
       <a className="whatsapp-float" href={pauloWhatsapp} target="_blank" rel="noreferrer" aria-label="Conversar com Paulo pelo WhatsApp"><Icon name="whatsapp" size={27} /><span>Fale com Paulo</span></a>
