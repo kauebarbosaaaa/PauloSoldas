@@ -184,7 +184,22 @@ export default function App() {
             <img src={service.image} alt="" /><div className="service-overlay" /><span className="service-number">{service.number}</span>
             <div className="service-copy"><h3>{service.title}</h3><p>{service.text}</p><span className="service-link">Serviço especializado <Icon name="arrow" /></span></div>
           </article>)}</div>
-          <div className="materials reveal"><span>Materiais trabalhados</span><div>{["Alumínio", "Bronze", "Cobre", "Inox", "Aço", "Latão", "Ferro fundido"].map((item) => <strong key={item}>{item}</strong>)}</div></div>
+          <div className="materials reveal">
+            <div className="materials-heading">
+              <span>Materiais trabalhados</span>
+              <h3>Especialidade em diferentes ligas e metais.</h3>
+              <p>Processos definidos de acordo com cada material e aplicação.</p>
+            </div>
+            <div className="materials-grid">
+              {["Alumínio", "Bronze", "Cobre", "Inox", "Aço", "Latão", "Ferro fundido"].map((item, index) => (
+                <div className="material-item" key={item}>
+                  <small>0{index + 1}</small>
+                  <strong>{item}</strong>
+                  <span aria-hidden="true">↗</span>
+                </div>
+              ))}
+            </div>
+          </div>
         </section>
 
         <section className="work" id="trabalhos">
