@@ -98,7 +98,10 @@ export default function Site({ page }: { page: SitePage }) {
   return (
     <div className="site-shell">
       <header className="header">
-        <a href="/" className="brand" aria-label="Paulo Soldas — início"><img src="/images/brand/logo-horizontal-soldador-v3.svg" alt="Paulo Soldas — Qualidade e precisão em solda" /></a>
+        <a href="/" className="brand brand-signature" aria-label="Paulo Soldas — início">
+          <img src="/images/elements/soldador-rodape-azul.png" alt="" />
+          <span><strong>Paulo Soldas</strong><small>Soldagem & montagens industriais</small></span>
+        </a>
         <nav className="desktop-nav" aria-label="Navegação principal">
           <a href="/quem-somos">Quem somos</a><a href="/servicos">Serviços</a><a href="/trabalhos">Trabalhos</a><a href="/contato">Contato</a>
         </nav>
@@ -107,7 +110,13 @@ export default function Site({ page }: { page: SitePage }) {
       </header>
 
       <div className={`mobile-menu ${menuOpen ? "open" : ""}`}>
-        <div className="mobile-menu-head"><img src="/images/brand/logo-horizontal-soldador-v3.svg" alt="Paulo Soldas" /><button aria-label="Fechar menu" onClick={() => setMenuOpen(false)}><Icon name="close" size={28} /></button></div>
+        <div className="mobile-menu-head">
+          <a href="/" className="brand-signature" aria-label="Paulo Soldas — início">
+            <img src="/images/elements/soldador-rodape-azul.png" alt="" />
+            <span><strong>Paulo Soldas</strong><small>Soldagem & montagens industriais</small></span>
+          </a>
+          <button aria-label="Fechar menu" onClick={() => setMenuOpen(false)}><Icon name="close" size={28} /></button>
+        </div>
         <nav>{[["Início", "/"], ["Quem somos", "/quem-somos"], ["Serviços", "/servicos"], ["Trabalhos", "/trabalhos"], ["Contato", "/contato"]].map(([label, href], i) => <a href={href} onClick={() => setMenuOpen(false)} key={href}><span>0{i + 1}</span>{label}</a>)}</nav>
         <a className="button button-primary" href={pauloWhatsapp}>Falar pelo WhatsApp</a>
       </div>

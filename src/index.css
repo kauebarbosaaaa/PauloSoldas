@@ -10,8 +10,12 @@
   @media (prefers-reduced-motion:reduce) { *,*::before,*::after { animation-duration:.01ms!important; animation-iteration-count:1!important; scroll-behavior:auto!important; transition-duration:.01ms!important; } }
 }
 .site-shell { overflow:clip; }
-.header { align-items:center; background:rgba(255,255,255,.96); border-bottom:1px solid #1112171a; display:grid; grid-template-columns:260px 1fr auto; height:100px; left:0; padding:0 5vw; position:absolute; right:0; top:0; z-index:30; }
-.brand img { display:block; height:auto; width:225px; }
+.header { align-items:center; background:rgba(255,255,255,.96); border-bottom:1px solid #1112171a; display:grid; grid-template-columns:290px 1fr auto; height:100px; left:0; padding:0 5vw; position:absolute; right:0; top:0; z-index:30; }
+.brand-signature { align-items:center; display:flex; gap:12px; width:max-content; }
+.brand-signature>img { display:block; height:auto; width:65px; }
+.brand-signature>span { border-left:2px solid var(--blue); display:flex; flex-direction:column; gap:4px; padding-left:12px; }
+.brand-signature strong { color:var(--blue); font-family:"Arial Narrow",Arial,sans-serif; font-size:20px; font-weight:900; letter-spacing:-.04em; line-height:1; text-transform:uppercase; }
+.brand-signature small { color:#696971; font-size:6px; font-weight:700; letter-spacing:.1em; line-height:1.35; text-transform:uppercase; }
 .desktop-nav { display:flex; gap:clamp(20px,2.2vw,42px); justify-content:center; }
 .desktop-nav a { color:#313139; font-size:10px; font-weight:600; letter-spacing:.12em; text-transform:uppercase; transition:color .18s; }
 .desktop-nav a:hover { color:var(--blue); }
@@ -240,15 +244,15 @@ footer { background:#f7f6f2; color:var(--ink); padding:80px 5vw 25px; }
 .reveal { opacity:0; transform:translateY(24px); transition:opacity .7s,transform .7s cubic-bezier(.22,1,.36,1); }
 .reveal.is-visible { opacity:1; transform:none; }
 @media (max-width:1100px) {
-  .header { grid-template-columns:230px 1fr auto; } .brand img { width:205px; } .desktop-nav { gap:17px; } .desktop-nav a { font-size:9px; }
+  .header { grid-template-columns:260px 1fr auto; } .brand-signature>img { width:58px; } .brand-signature strong { font-size:18px; } .desktop-nav { gap:17px; } .desktop-nav a { font-size:9px; }
   .service-grid { grid-template-columns:1fr 1fr; } .service-card { aspect-ratio:.9; }
   .materials { gap:40px; grid-template-columns:1fr; } .material-detail { gap:35px; grid-template-columns:1fr; }
   .difference-item { grid-template-columns:30px 1fr; } .difference-item p { grid-column:2; }
 }
 @media (max-width:820px) {
-  .header { grid-template-columns:1fr auto; height:82px; padding:0 20px; } .brand img { width:200px; } .desktop-nav,.header-cta { display:none; } .menu-button { color:var(--blue); display:block; }
+  .header { grid-template-columns:1fr auto; height:82px; padding:0 20px; } .brand-signature>img { width:54px; } .brand-signature strong { font-size:17px; } .brand-signature small { font-size:5.5px; } .desktop-nav,.header-cta { display:none; } .menu-button { color:var(--blue); display:block; }
   .mobile-menu { background:#f7f6f2; color:var(--ink); display:flex; flex-direction:column; inset:0; opacity:0; padding:24px; pointer-events:none; position:fixed; transform:translateY(-10px); transition:.2s; z-index:60; }
-  .mobile-menu.open { opacity:1; pointer-events:auto; transform:none; } .mobile-menu-head { align-items:center; display:flex; justify-content:space-between; } .mobile-menu-head img { width:210px; }
+  .mobile-menu.open { opacity:1; pointer-events:auto; transform:none; } .mobile-menu-head { align-items:center; display:flex; justify-content:space-between; } .mobile-menu-head .brand-signature>img { width:58px; }
   .mobile-menu nav { border-top:1px solid #d9d7d1; display:flex; flex:1; flex-direction:column; margin-top:40px; padding-top:10px; }
   .mobile-menu nav a { align-items:center; border-bottom:1px solid #d9d7d1; display:flex; font-family:"DM Serif Display",serif; font-size:32px; gap:20px; padding:17px 0; }
   .mobile-menu nav span { color:#1800ad; font-family:"Montserrat",sans-serif; font-size:9px; }
