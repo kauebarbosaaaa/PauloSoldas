@@ -22,6 +22,15 @@ function Icon({ name, size = 20 }: { name: IconName; size?: number }) {
   return <svg aria-hidden="true" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">{paths[name]}</svg>;
 }
 
+function ValueIcon({ type }: { type: "ethics" | "respect" | "improvement" }) {
+  const paths = {
+    ethics: <><path d="M12 2 20 6v6c0 5-3.4 8.4-8 10-4.6-1.6-8-5-8-10V6l8-4Z" /><path d="m8 12 2.5 2.5L16 9" /></>,
+    respect: <><path d="m3 12 4-4 5 5" /><path d="m21 12-4-4-5 5" /><path d="m7 8 3-3h4l3 3" /><path d="m7 16 3 3h4l3-3" /></>,
+    improvement: <><path d="M4 19h5v-5h5V9h6" /><path d="m16 5 4 4-4 4" /></>,
+  };
+  return <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">{paths[type]}</svg>;
+}
+
 const services = [
   { number: "01", title: "Soldas especiais", text: "Execução especializada em alumínio, bronze, cobre, inox, aço, latão e ferro fundido.", image: "/images/reference/tig.jpg" },
   { number: "02", title: "Processos de soldagem", text: "Aplicação criteriosa dos processos TIG, MIG, MAG e brazagem, conforme cada material e necessidade.", image: "/images/reference/soldagem-argonio.jpg" },
@@ -176,6 +185,31 @@ export default function Site({ page }: { page: SitePage }) {
             </div>
           </div>
           <div className="hero-foot"><span>Tradição e resistência</span><span className="scroll-cue"><i />Role para conhecer</span></div>
+        </section>
+        <section className="home-about" id="sobre">
+          <div className="home-about-image reveal">
+            <img src="/images/reference/soldagem-argonio.jpg" alt="Processo especializado de soldagem" />
+            <span>Qualidade em cada união</span>
+          </div>
+          <div className="home-about-copy reveal">
+            <div className="eyebrow"><span />Sobre</div>
+            <h2><em>União</em>, <em>resistência</em><br />e <em>precisão</em></h2>
+            <p>A Paulo Soldas nasceu com o compromisso de oferecer soluções em soldagem com qualidade, segurança e confiança. Acreditamos que a solda vai além do processo técnico: ela representa união, resistência e precisão.</p>
+            <p>Cada trabalho é tratado com atenção à medida, ao acabamento e ao uso final da peça ou estrutura.</p>
+          </div>
+          <div className="home-values">
+            {[
+              { number: "01", title: "Ética", text: "Trabalho honesto, do orçamento à entrega.", icon: "ethics" as const },
+              { number: "02", title: "Respeito", text: "Respeito por cada cliente, prazo e material.", icon: "respect" as const },
+              { number: "03", title: "Melhoria contínua", text: "Evolução constante em técnica e cuidado.", icon: "improvement" as const },
+            ].map((value) => (
+              <article className="home-value-card reveal" key={value.number}>
+                <div><span>{value.number}</span><i><ValueIcon type={value.icon} /></i></div>
+                <h3>{value.title}</h3>
+                <p>{value.text}</p>
+              </article>
+            ))}
+          </div>
         </section>
         <section className="page-portals">
           <div className="page-portals-intro reveal"><span>Explore a Paulo Soldas</span><h2>Conheça cada parte<br />da nossa história.</h2></div>
