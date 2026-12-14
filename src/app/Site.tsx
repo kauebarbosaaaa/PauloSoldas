@@ -347,7 +347,19 @@ export default function Site({ page }: { page: SitePage }) {
 
       <footer>
         <div className="footer-main">
-          <div className="footer-brand"><img src="/images/brand/logo-vertical-soldador-v3.svg" alt="Paulo Soldas — Tradição e resistência" /><p>Unindo força, confiança e qualidade<br />em cada solda.</p></div>
+          <div className="footer-brand">
+            <div className="footer-brand-mark">
+              <img src="/images/elements/soldador-rodape-azul.png" alt="" />
+              <div>
+                <strong>Paulo Soldas</strong>
+                <span>Soldagem & montagens industriais</span>
+              </div>
+            </div>
+            <div className="footer-brand-contacts">
+              <a href={pauloWhatsapp} target="_blank" rel="noreferrer"><small>Paulo</small>(11) 97092-2240</a>
+              <a href={richardWhatsapp} target="_blank" rel="noreferrer"><small>Richard</small>(11) 97306-1109</a>
+            </div>
+          </div>
           <div className="footer-nav"><span>Navegação</span><a href="/quem-somos">Quem somos</a><a href="/servicos">Serviços</a><a href="/trabalhos">Nosso trabalho</a><a href="/contato">Contato</a></div>
           <div className="footer-social"><span>Acompanhe</span><a href="https://www.instagram.com/paulo_soldas" target="_blank" rel="noreferrer"><Icon name="instagram" /> Instagram</a><a href="https://www.facebook.com/PPsoldas" target="_blank" rel="noreferrer"><b className="facebook">f</b> Facebook</a><a className="footer-linktree" href={linktreeUrl} target="_blank" rel="noreferrer"><Icon name="arrow" /> Central de links</a></div>
         </div>
