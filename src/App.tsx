@@ -1,3 +1,194 @@
+import { useEffect, useState } from "react";
+
+const whatsapp =
+  "https://wa.me/5511970922240?text=Ol%C3%A1%2C%20gostaria%20de%20solicitar%20um%20or%C3%A7amento.";
+
+type IconName = "arrow" | "close" | "expand" | "instagram" | "location" | "menu" | "phone" | "whatsapp";
+
+function Icon({ name, size = 20 }: { name: IconName; size?: number }) {
+  const paths: Record<IconName, React.ReactNode> = {
+    arrow: <><path d="M5 12h14" /><path d="m14 7 5 5-5 5" /></>,
+    close: <><path d="M6 6l12 12" /><path d="M18 6 6 18" /></>,
+    expand: <><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5" /></>,
+    instagram: <><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><path d="M17.5 6.5h.01" /></>,
+    location: <><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z" /><circle cx="12" cy="10" r="2.5" /></>,
+    menu: <path d="M4 7h16M4 12h16M4 17h16" />,
+    phone: <path d="M6.6 10.8a15.5 15.5 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.24c1.1.36 2.28.55 3.5.55A1.1 1.1 0 0 1 21 16.6V20a1 1 0 0 1-1 1C10.6 21 3 13.4 3 4a1 1 0 0 1 1-1h3.4a1.1 1.1 0 0 1 1.1 1.1c0 1.22.19 2.4.55 3.5a1 1 0 0 1-.25 1Z" />,
+    whatsapp: <><path d="M20.5 11.6a8.5 8.5 0 0 1-12.6 7.5L3 20.5l1.4-4.7A8.5 8.5 0 1 1 20.5 11.6Z" /><path d="M8.2 7.8c.2-.4.4-.4.7-.4h.5c.2 0 .4.1.5.4l.8 1.8c.1.3 0 .5-.2.7l-.6.7c-.2.2-.1.4 0 .6.6 1 1.4 1.8 2.4 2.4.2.1.4.2.6 0l.8-1c.2-.2.4-.3.7-.2l1.8.8c.3.1.4.3.4.5 0 .5-.2 1.3-.7 1.7-.5.5-1.3.7-2.1.5-1-.2-2.3-.8-3.8-2.1-1.2-1.1-2.1-2.3-2.5-3.3-.4-1-.2-2.1.1-2.7l.6-.4Z" /></>,
+  };
+  return <svg aria-hidden="true" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">{paths[name]}</svg>;
+}
+
+const services = [
+  { number: "01", title: "Soldas especiais", text: "Execução especializada em alumínio, bronze, cobre, inox, aço, latão e ferro fundido.", image: "/images/reference/tig.jpg" },
+  { number: "02", title: "Processos de soldagem", text: "Aplicação criteriosa dos processos TIG, MIG, MAG e brazagem, conforme cada material e necessidade.", image: "/images/reference/soldagem-argonio.jpg" },
+  { number: "03", title: "Montagens industriais", text: "Montagem de estruturas metálicas e conjuntos mecânicos com alinhamento, resistência e precisão.", image: "/images/reference/banner-industrial.jpg" },
+  { number: "04", title: "Instalações técnicas", text: "Soluções industriais executadas em conformidade com padrões técnicos e práticas de segurança.", image: "/images/reference/metal-industrial.jpeg" },
+];
+
+const gallery = [
+  { src: "/images/reference/tig.jpg", title: "Precisão em cada união", category: "Soldagem TIG" },
+  { src: "/images/reference/banner-industrial.jpg", title: "Estruturas resistentes", category: "Montagem industrial" },
+  { src: "/images/reference/frente.png", title: "Atuação profissional", category: "Paulo Soldas" },
+  { src: "/images/reference/soldagem-argonio.jpg", title: "Técnica e acabamento", category: "Soldas especiais" },
+];
+
+const pillars = [
+  ["Qualidade", "Materiais adequados e alto padrão de execução."],
+  ["Segurança", "Boas práticas em todas as etapas do trabalho."],
+  ["Confiança", "Relações transparentes e entregas consistentes."],
+  ["Precisão", "Atenção técnica aos detalhes de cada projeto."],
+  ["Durabilidade", "Soluções pensadas para desempenho contínuo."],
+  ["Compromisso", "Atendimento próximo e foco no resultado."],
+];
+
 export default function App() {
-  return <div className="min-h-screen flex items-center justify-center"></div>
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [activeImage, setActiveImage] = useState<(typeof gallery)[number] | null>(null);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => entry.isIntersecting && entry.target.classList.add("is-visible"));
+    }, { threshold: 0.12 });
+    document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    document.body.style.overflow = activeImage || menuOpen ? "hidden" : "";
+    return () => { document.body.style.overflow = ""; };
+  }, [activeImage, menuOpen]);
+
+  return (
+    <div className="site-shell">
+      <header className="header">
+        <a href="#inicio" className="brand" aria-label="Paulo Soldas — início"><img src="/images/logo-paulo-soldas-cropped.png" alt="Paulo Soldas" /></a>
+        <nav className="desktop-nav" aria-label="Navegação principal">
+          <a href="#sobre">Sobre</a><a href="#servicos">Serviços</a><a href="#trabalhos">Trabalhos</a><a href="#diferenciais">Diferenciais</a><a href="#contato">Contato</a>
+        </nav>
+        <a href={whatsapp} target="_blank" rel="noreferrer" className="header-cta">Solicitar orçamento <Icon name="arrow" size={18} /></a>
+        <button className="menu-button" aria-label="Abrir menu" onClick={() => setMenuOpen(true)}><Icon name="menu" size={26} /></button>
+      </header>
+
+      <div className={`mobile-menu ${menuOpen ? "open" : ""}`}>
+        <div className="mobile-menu-head"><img src="/images/logo-paulo-soldas-cropped.png" alt="Paulo Soldas" /><button aria-label="Fechar menu" onClick={() => setMenuOpen(false)}><Icon name="close" size={28} /></button></div>
+        <nav>{[["Sobre", "#sobre"], ["Serviços", "#servicos"], ["Trabalhos", "#trabalhos"], ["Diferenciais", "#diferenciais"], ["Contato", "#contato"]].map(([label, href], i) => <a href={href} onClick={() => setMenuOpen(false)} key={href}><span>0{i + 1}</span>{label}</a>)}</nav>
+        <a className="button button-primary" href={whatsapp}>Falar pelo WhatsApp</a>
+      </div>
+
+      <main>
+        <section className="hero" id="inicio">
+          <img className="hero-image" src="/images/hero-welding.png" alt="Profissional realizando soldagem em ambiente industrial" />
+          <div className="hero-shade" />
+          <div className="hero-content">
+            <div className="eyebrow light"><span />Soldagem & montagens industriais</div>
+            <h1>Soluções confiáveis,<br /><em>feitas para durar.</em></h1>
+            <p>Técnica, segurança e precisão em serviços de soldagem e soluções industriais sob medida.</p>
+            <div className="hero-actions">
+              <a className="button button-primary" href="#servicos">Conheça nossos serviços <Icon name="arrow" /></a>
+              <a className="button button-ghost" href="#contato">Entre em contato</a>
+            </div>
+          </div>
+          <div className="hero-foot"><span>Tradição e resistência</span><span className="scroll-cue"><i />Role para conhecer</span></div>
+        </section>
+
+        <section className="statement">
+          <div className="statement-number">01</div>
+          <div className="statement-copy reveal">
+            <div className="eyebrow"><span />Sobre nós</div>
+            <h2>Força para unir.<br /><em>Experiência para durar.</em></h2>
+            <div className="statement-text">
+              <p>A Paulo Soldas nasceu com o compromisso de oferecer soluções em soldagem com qualidade, segurança e confiança.</p>
+              <p>Atuamos com seriedade e responsabilidade, utilizando técnicas adequadas, materiais de qualidade e mão de obra capacitada para garantir resultados duráveis e seguros.</p>
+            </div>
+          </div>
+        </section>
+
+        <section className="about" id="sobre">
+          <div className="about-visual reveal">
+            <img src="/images/reference/metal-industrial.jpeg" alt="Detalhe de estrutura metálica industrial" />
+            <div className="about-stamp"><strong>PS</strong><span>Qualidade em cada solda</span></div>
+          </div>
+          <div className="about-content reveal">
+            <span className="section-kicker">Nossa essência</span>
+            <h2>União, resistência e precisão.</h2>
+            <p>A solda vai além do processo técnico. Ela representa valores que fazem parte do nosso dia a dia e orientam cada decisão, do planejamento à entrega final.</p>
+            <div className="pillars">{pillars.map(([title, text], i) => <div className="pillar" key={title}><span>{String(i + 1).padStart(2, "0")}</span><div><h3>{title}</h3><p>{text}</p></div></div>)}</div>
+          </div>
+        </section>
+
+        <section className="services" id="servicos">
+          <div className="section-head reveal">
+            <div><div className="eyebrow light"><span />Especialidades</div><h2>Domínio técnico.<br /><em>Soluções completas.</em></h2></div>
+            <p>Cada demanda é analisada de forma criteriosa para definir o processo, os materiais e a execução mais adequados.</p>
+          </div>
+          <div className="service-grid">{services.map((service) => <article className="service-card reveal" key={service.number}>
+            <img src={service.image} alt="" /><div className="service-overlay" /><span className="service-number">{service.number}</span>
+            <div className="service-copy"><h3>{service.title}</h3><p>{service.text}</p><span className="service-link">Serviço especializado <Icon name="arrow" /></span></div>
+          </article>)}</div>
+          <div className="materials reveal"><span>Materiais trabalhados</span><div>{["Alumínio", "Bronze", "Cobre", "Inox", "Aço", "Latão", "Ferro fundido"].map((item) => <strong key={item}>{item}</strong>)}</div></div>
+        </section>
+
+        <section className="work" id="trabalhos">
+          <div className="work-heading reveal">
+            <div className="eyebrow"><span />Nosso trabalho</div><h2>Resultados que<br /><em>falam por si.</em></h2>
+            <p>Técnica aplicada com cuidado para alcançar resistência, desempenho e acabamento em cada serviço.</p>
+          </div>
+          <div className="gallery">{gallery.map((image, i) => <button className={`gallery-item gallery-item-${i + 1} reveal`} key={image.src} onClick={() => setActiveImage(image)} aria-label={`Ampliar imagem: ${image.title}`}>
+            <img src={image.src} alt={image.title} /><span className="gallery-gradient" /><span className="gallery-caption"><small>{image.category}</small><strong>{image.title}</strong></span><span className="expand"><Icon name="expand" /></span>
+          </button>)}</div>
+        </section>
+
+        <section className="difference" id="diferenciais">
+          <div className="difference-label reveal"><span>02</span><p>O que orienta cada projeto</p></div>
+          <div className="difference-main reveal">
+            <span className="section-kicker">Nosso compromisso</span><h2>O trabalho bem feito<br /><em>é o nosso padrão.</em></h2>
+            <p className="lead">Planejamento, atenção aos detalhes e responsabilidade para entregar soluções seguras, duráveis e alinhadas a cada necessidade.</p>
+            <div className="difference-list">{[
+              ["01", "Experiência prática", "Conhecimento aplicado a demandas de diferentes setores."],
+              ["02", "Execução criteriosa", "Métodos adequados e atenção técnica em todas as etapas."],
+              ["03", "Materiais de qualidade", "Escolhas que favorecem resistência, desempenho e segurança."],
+              ["04", "Relação transparente", "Comunicação clara, ética e compromisso com o combinado."],
+            ].map(([n, title, text]) => <div className="difference-item" key={n}><span>{n}</span><h3>{title}</h3><p>{text}</p></div>)}</div>
+          </div>
+        </section>
+
+        <section className="contact" id="contato">
+          <div className="contact-info reveal">
+            <div className="eyebrow light"><span />Contato e localização</div><h2>Vamos construir uma<br /><em>solução juntos?</em></h2>
+            <p className="contact-intro">Fale conosco pelo WhatsApp ou visite nossa oficina. Estamos prontos para entender sua necessidade.</p>
+            <div className="contact-details">
+              <a href={whatsapp} target="_blank" rel="noreferrer"><i><Icon name="whatsapp" /></i><span><small>WhatsApp</small><strong>(11) 97092-2240</strong></span></a>
+              <div><i><Icon name="location" /></i><span><small>Oficina</small><strong>R. Luís Nunes, 417 — Jardim da Serra<br />Cabreúva — SP, 13315-000</strong></span></div>
+              <div><i><Icon name="phone" /></i><span><small>Horário de funcionamento</small><strong>07:00 — 17:00</strong><em>Fechado nos principais feriados.</em></span></div>
+            </div>
+            <div className="contact-actions">
+              <a className="button button-primary" href={whatsapp} target="_blank" rel="noreferrer">Conversar pelo WhatsApp <Icon name="arrow" /></a>
+              <a className="button button-ghost" href="https://www.google.com/maps/dir/?api=1&destination=R.%20Lu%C3%ADs%20Nunes%2C%20417%20-%20Jardim%20da%20Serra%2C%20Cabre%C3%BAva%20-%20SP%2C%2013315-000" target="_blank" rel="noreferrer">Traçar rota</a>
+            </div>
+          </div>
+          <div className="map-wrap reveal">
+            <iframe title="Localização da Paulo Soldas" src="https://www.google.com/maps?q=R.%20Lu%C3%ADs%20Nunes%2C%20417%20-%20Jardim%20da%20Serra%2C%20Cabre%C3%BAva%20-%20SP%2C%2013315-000&output=embed" loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
+            <div className="map-card"><img src="/images/logo-paulo-soldas-cropped.png" alt="" /><span>Oficina Paulo Soldas</span><strong>Cabreúva — SP</strong></div>
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        <div className="footer-main">
+          <div className="footer-brand"><img src="/images/logo-paulo-soldas-cropped.png" alt="Paulo Soldas" /><p>Unindo força, confiança e qualidade<br />em cada solda.</p></div>
+          <div className="footer-nav"><span>Navegação</span><a href="#sobre">Sobre nós</a><a href="#servicos">Serviços</a><a href="#trabalhos">Nosso trabalho</a><a href="#contato">Contato</a></div>
+          <div className="footer-social"><span>Acompanhe</span><a href="https://www.instagram.com/paulo_soldas" target="_blank" rel="noreferrer"><Icon name="instagram" /> Instagram</a><a href="https://www.facebook.com/PPsoldas" target="_blank" rel="noreferrer"><b className="facebook">f</b> Facebook</a></div>
+        </div>
+        <div className="footer-bottom"><span>© 2026 Paulo Soldas. Todos os direitos reservados.</span><a href="#inicio">Voltar ao topo ↑</a></div>
+      </footer>
+
+      <a className="whatsapp-float" href={whatsapp} target="_blank" rel="noreferrer" aria-label="Conversar no WhatsApp"><Icon name="whatsapp" size={27} /><span>Fale conosco</span></a>
+
+      {activeImage && <div className="lightbox" role="dialog" aria-modal="true">
+        <button className="lightbox-close" onClick={() => setActiveImage(null)} aria-label="Fechar imagem"><Icon name="close" size={28} /></button>
+        <img src={activeImage.src} alt={activeImage.title} /><div><span>{activeImage.category}</span><strong>{activeImage.title}</strong></div>
+      </div>}
+    </div>
+  );
 }
