@@ -293,7 +293,7 @@ export default function Site({ page }: { page: SitePage }) {
             <div className="service-copy"><h3>{service.title}</h3><p>{service.text}</p><span className="service-link">Serviço especializado <Icon name="arrow" /></span></div>
           </article>)}</div>
           <div className="what-we-do">
-            <div className="what-we-do-head reveal">
+            <div className="what-we-do-head service-entrance">
               <div>
                 <div className="eyebrow light"><span />O que fazemos</div>
                 <h3>Serviços</h3>
@@ -303,8 +303,9 @@ export default function Site({ page }: { page: SitePage }) {
             <div className="specialized-service-grid">
               {specializedServices.map((service, index) => (
                 <article
-                  className={`specialized-service-card reveal ${activeServiceCard === index ? "active" : ""}`}
+                  className={`specialized-service-card service-entrance ${activeServiceCard === index ? "active" : ""}`}
                   key={service.number}
+                  style={{ animationDelay: `${index * 70}ms` }}
                   tabIndex={0}
                   onClick={() => setActiveServiceCard(index)}
                   onFocus={() => setActiveServiceCard(index)}
