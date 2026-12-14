@@ -35,11 +35,50 @@ const gallery = [
   { src: "/images/reference/soldagem-argonio.jpg", title: "Técnica e acabamento", category: "Soldas especiais" },
 ];
 
+const materials = [
+  {
+    name: "Alumínio",
+    content: "O alumínio possui alta condutividade térmica, fazendo com que o calor se dissipe rapidamente durante a soldagem. Por isso, exige controle preciso da temperatura e parâmetros específicos para garantir uma união resistente e de qualidade.",
+    applications: "Estruturas metálicas, componentes industriais e equipamentos.",
+  },
+  {
+    name: "Bronze",
+    content: "O bronze é uma liga metálica conhecida por sua resistência ao desgaste e à corrosão. Sua composição pode variar, influenciando diretamente os cuidados necessários durante os processos de soldagem e união de peças.",
+    applications: "Buchas, engrenagens, componentes mecânicos e peças navais.",
+  },
+  {
+    name: "Cobre",
+    content: "O cobre é um excelente condutor de calor e eletricidade. Durante a soldagem, sua elevada condutividade térmica exige atenção especial à distribuição de calor e à escolha dos parâmetros adequados.",
+    applications: "Tubulações, conexões, barramentos e componentes elétricos.",
+  },
+  {
+    name: "Inox",
+    content: "O aço inoxidável possui resistência à corrosão devido à presença de cromo em sua composição. Durante a soldagem, o controle térmico é fundamental para preservar suas propriedades e garantir um acabamento de qualidade.",
+    applications: "Indústrias alimentícias, farmacêuticas, estruturas e equipamentos industriais.",
+  },
+  {
+    name: "Aço",
+    content: "O aço é um dos materiais mais utilizados na indústria devido à sua versatilidade, resistência e variedade de aplicações. Sua composição química e espessura determinam os procedimentos e parâmetros mais adequados para cada soldagem.",
+    applications: "Estruturas metálicas, máquinas, implementos e equipamentos industriais.",
+  },
+  {
+    name: "Latão",
+    content: "O latão é uma liga formada principalmente por cobre e zinco. Durante processos de aquecimento e soldagem, é necessário controlar cuidadosamente a temperatura, pois o zinco pode volatilizar e interferir na qualidade da união.",
+    applications: "Conexões, válvulas, componentes hidráulicos e peças industriais.",
+  },
+  {
+    name: "Ferro fundido",
+    content: "O ferro fundido possui elevado teor de carbono, característica que proporciona boas propriedades de fundição, mas exige cuidados especiais em reparos por soldagem. O controle térmico e a escolha do procedimento são essenciais para evitar trincas e fragilidades.",
+    applications: "Blocos de motores, carcaças, bases de máquinas e componentes industriais.",
+  },
+];
+
 export type SitePage = "home" | "about" | "services" | "work" | "contact";
 
 export default function Site({ page }: { page: SitePage }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeImage, setActiveImage] = useState<(typeof gallery)[number] | null>(null);
+  const [activeMaterial, setActiveMaterial] = useState<number | null>(null);
 
   useEffect(() => {
     const observer = new IntersectionObserver((entries) => {
@@ -206,14 +245,41 @@ export default function Site({ page }: { page: SitePage }) {
               <p>Processos definidos de acordo com cada material e aplicação.</p>
             </div>
             <div className="materials-grid">
-              {["Alumínio", "Bronze", "Cobre", "Inox", "Aço", "Latão", "Ferro fundido"].map((item, index) => (
-                <div className="material-item" key={item}>
+              {materials.map((material, index) => (
+                <button
+                  className={`material-item ${activeMaterial === index ? "active" : ""}`}
+                  key={material.name}
+                  onClick={() => setActiveMaterial(index)}
+                  aria-expanded={activeMaterial === index}
+                  aria-controls="material-technical-sheet"
+                >
                   <small>0{index + 1}</small>
-                  <strong>{item}</strong>
+                  <strong>{material.name}</strong>
                   <span aria-hidden="true">↗</span>
-                </div>
+                </button>
               ))}
             </div>
+            {activeMaterial !== null && (
+              <div
+                className="material-detail"
+                id="material-technical-sheet"
+                key={materials[activeMaterial].name}
+                role="region"
+                aria-live="polite"
+              >
+                <div className="material-detail-title">
+                  <span>Ficha técnica — 0{activeMaterial + 1}</span>
+                  <h4>Você sabia?</h4>
+                </div>
+                <div className="material-detail-content">
+                  <p>{materials[activeMaterial].content}</p>
+                  <div>
+                    <small>Aplicações</small>
+                    <strong>{materials[activeMaterial].applications}</strong>
+                  </div>
+                </div>
+              </div>
+            )}
           </div>
         </section>
         )}
