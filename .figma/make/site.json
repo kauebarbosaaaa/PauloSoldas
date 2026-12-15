@@ -1,1 +1,10 @@
-{}
+{
+  "description": "Apresenta os serviços, projetos e diferenciais da Paulo Soldas, ajudando clientes comerciais e industriais a conhecer a empresa e entrar em contato.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
